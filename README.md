@@ -2,34 +2,36 @@
 
 [![make.fun](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600)
 
-An original nautical kart racer. Every kart carries a tether anchor: hold
-**Space** or the mouse near a brass anchor post to swing around the apex, then
-release at the right angle to slingshot down the straight. A gold shortcut post
-inside the tightest hairpin cuts the corner if your swing is clean — miss it and
-you land in slow water.
+A nautical kart racer built from the ground up. Each kart is equipped with a
+tethered anchor: tap **Space** or hold the mouse button near a brass anchor
+post to swing around the corner's apex, then let go at just the right moment
+to launch yourself down the straightaway. A golden shortcut post hiding inside
+the sharpest hairpin rewards clean swings — fail it and you'll splash into
+slow water.
 
-## How to play
+## Controls
 
-- **WASD / arrows** — drive and steer
-- **Space / hold mouse** — throw the anchor tether, release to slingshot
-- **Shift** — drift (charge, then release for a boost)
-- **E / F** — use item: Boost Sail, Anchor Magnet (long-range tether),
-  Ink Squall (the kart ahead spins exactly once), Shield Bubble
-- **Enter** — start · **R** — new variant · **P** — pause · **M** — mute
+- **WASD / arrow keys** — accelerate and steer
+- **Space / hold mouse button** — cast the anchor tether; release to slingshot
+- **Shift** — drift (hold to charge, release to burn off the boost)
+- **E / F** — activate your item: Boost Sail, Anchor Magnet (extends tether
+  range), Ink Squall (spins the leading kart exactly once), Shield Bubble
+- **Enter** — start race · **R** — new variant · **P** — pause · **M** — mute
 
-Trailing karts draw stronger comeback items; leaders draw shields and ink.
-Three laps, eight sail karts, one finish line you can cross first.
+Karts further back receive stronger comeback items; leaders are protected with
+shields and ink. Three laps, eight sail-powered karts, one winner.
 
 ## 1,152 variants, honestly counted
 
-8 track layouts × 6 anchor-post patterns × 8 item-grid patterns × 3 surfaces
-(Dry Tradewind, Rain Squall, High Tide) = **1,152 seeded Grand Prix variants**.
-Add `?seed=N` for a repeatable variant; the HUD strip shows the current one.
+8 track layouts × 6 anchor-post patterns × 8 item-grid layouts × 3 surface
+conditions (Dry Tradewind, Rain Squall, High Tide) = **1,152 seeded Grand Prix
+variants**. Pass `?seed=N` in the URL to lock a specific variant; the HUD strip
+tells you which one you're running.
 
 ## Screenshots
 
-`?shot=cover|grid|shortcut|finish&seed=2` shows the four screenshot states.
+`?shot=cover|grid|shortcut|finish&seed=2` renders the four screenshot modes.
 
-## Hand in
+## Running locally
 
     node main.ts
