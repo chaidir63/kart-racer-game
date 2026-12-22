@@ -38,6 +38,8 @@ export function applyShot(race, name) {
       player.angle += 0.436;
       player.boostT = 0.8;
       player.item = 'magnet';
+      player.drifting = true;
+      player.driftCharge = 0.82;
       const dx = apexPost.x - player.x;
       const dy = apexPost.y - player.y;
       const dist = Math.hypot(dx, dy);
@@ -71,6 +73,14 @@ export function applyShot(race, name) {
           x: player.x - player.vx * 0.05 * i, y: player.y - player.vy * 0.05 * i,
           vx: -player.vx * 0.1 + (i % 2 ? 20 : -20), vy: -player.vy * 0.1 + (i % 2 ? 20 : -20),
           life: 0.6, maxLife: 0.6, size: 4, color: '#fff', type: 'boost', rot: 0
+        });
+      }
+      for (let i = 0; i < 12; i++) {
+        race.particles.push({
+          x: player.x - player.vx * 0.045 * i + (i % 3 - 1) * 9,
+          y: player.y - player.vy * 0.045 * i + (i % 2 ? 8 : -8),
+          vx: -player.vx * 0.06, vy: -player.vy * 0.06 - 12,
+          life: 0.8, maxLife: 0.8, size: 7 + i, color: 'rgba(235,240,245,0.75)', type: 'smoke', rot: 0
         });
       }
       break;
@@ -126,14 +136,14 @@ export function applyShot(race, name) {
         race.particles.push({
           x: rival.x + Math.cos(i * 0.6) * 20, y: rival.y + Math.sin(i * 0.6) * 20,
           vx: Math.cos(i) * 10, vy: Math.sin(i) * 10,
-          life: 0.8, maxLife: 0.8, size: 6, color: '#000', type: 'ink', rot: 0
+          life: 0.8, maxLife: 0.8, size: 11, color: 'rgba(24,16,48,0.85)', type: 'ink', rot: 0
         });
       }
       for (let i = 0; i < 5; i++) {
         race.particles.push({
           x: rival.x, y: rival.y - 30 - i * 10,
           vx: (i % 2 ? 5 : -5), vy: -20,
-          life: 1.0, maxLife: 1.0, size: 8, color: '#ff0', type: 'star', rot: i * 0.5
+          life: 1.0, maxLife: 1.0, size: 13, color: '#ffd60a', type: 'star', rot: i * 0.5
         });
       }
       race.time = 96.5;
