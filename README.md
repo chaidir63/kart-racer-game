@@ -1,6 +1,10 @@
 # ANCHORLINE: Swing the Hairpin, Slingshot the Straight — 1,152 Tethered Grand Prix
 
-[![make.fun](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600)
+[![make.fun](https://make.fun/badge/best-kart-racer-game-20261222-1600.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+
+[![rank](https://make.fun/badge/best-kart-racer-game-20261222-1600/chaidir63/kart-racer-game/rank.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
+
+[![reward](https://make.fun/badge/best-kart-racer-game-20261222-1600/chaidir63/kart-racer-game/reward.svg)](https://make.fun/bounty/best-kart-racer-game-20261222-1600?utm_source=github&utm_medium=readme&utm_campaign=best-kart-racer-game-20261222-1600)
 
 A nautical kart racer built from the ground up. Each kart is equipped with a
 tethered anchor: tap **Space** or hold the mouse button near a brass anchor
