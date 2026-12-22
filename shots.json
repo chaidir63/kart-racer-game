@@ -1,0 +1,6 @@
+[
+  { "name": "1-cover.jpg", "query": "?shot=cover&seed=2" },
+  { "name": "2-grid.jpg", "query": "?shot=grid&seed=2" },
+  { "name": "3-shortcut.jpg", "query": "?shot=shortcut&seed=2" },
+  { "name": "4-finish.jpg", "query": "?shot=finish&seed=2" }
+]
