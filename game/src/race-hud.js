@@ -182,15 +182,15 @@ export function drawHud(ctx, race, W, H) {
   }
 
   // Bottom-left minimap
-  drawMinimap(ctx, race, 18 * s, (720 - 150 - 18) * s, 210 * s, 150 * s);
+  drawMinimap(ctx, race, 18 * s, (720 - 130 - 18) * s, 180 * s, 130 * s);
 
   // Bottom-center variant strip
-  const stripW = 690 * s;
+  const stripW = 640 * s;
   const stripX = (1280 - stripW) / 2;
-  const stripY = 640 * s;
+  const stripY = 656 * s;
   ctx.save();
   ctx.beginPath();
-  ctx.roundRect(stripX, stripY, stripW, 64 * s, 10);
+  ctx.roundRect(stripX, stripY, stripW, 52 * s, 10);
   ctx.fillStyle = 'rgba(10, 40, 50, 0.82)';
   ctx.fill();
   ctx.font = `bold 16px system-ui, sans-serif`;
@@ -199,41 +199,44 @@ export function drawHud(ctx, race, W, H) {
   ctx.fillStyle = '#fff';
   ctx.shadowColor = 'rgba(0,0,0,0.6)';
   ctx.shadowBlur = 3;
-  ctx.fillText('8 TRACKS x 6 ANCHOR PATTERNS x 8 ITEM GRIDS x 3 SURFACES = 1,152 VARIANTS', stripX + stripW / 2, stripY + 22 * s);
-  ctx.font = `15px system-ui, sans-serif`;
+  ctx.fillText('8 TRACKS x 6 ANCHOR PATTERNS x 8 ITEM GRIDS x 3 SURFACES = 1,152 VARIANTS', stripX + stripW / 2, stripY + 18 * s);
+  ctx.font = `14px system-ui, sans-serif`;
   ctx.fillStyle = '#e8b34b';
-  ctx.fillText(`${race.track.layoutName} · ${race.track.anchorName} · ${race.track.itemName} · ${race.track.surfaceName}`, stripX + stripW / 2, stripY + 44 * s);
+  ctx.fillText(`${race.track.layoutName} · ${race.track.anchorName} · ${race.track.itemName} · ${race.track.surfaceName}`, stripX + stripW / 2, stripY + 38 * s);
   ctx.restore();
 
   // Bottom-right: item box
-  const itemX = (1280 - 18 - 92) * s;
+  const itemX = (1280 - 18 - 140) * s;
   const itemY = (720 - 18 - 92) * s;
-  drawPill(ctx, itemX, itemY, 92 * s, 92 * s, '', '', 14 * s, 14 * s);
+  drawPill(ctx, itemX, itemY, 140 * s, 92 * s, '', '', 14 * s, 14 * s);
   if (p.item) {
-    drawItemIcon(ctx, itemX + 46 * s, itemY + 38 * s, 76 * s, p.item);
+    drawItemIcon(ctx, itemX + 70 * s, itemY + 38 * s, 76 * s, p.item);
     ctx.font = `15px system-ui, sans-serif`;
     ctx.textAlign = 'center';
     ctx.fillStyle = '#fff';
-    ctx.fillText(ITEM_DEFS[p.item]?.name || p.item, itemX + 46 * s, itemY + 78 * s);
+    ctx.fillText(ITEM_DEFS[p.item]?.name || p.item, itemX + 70 * s, itemY + 78 * s);
   } else {
     ctx.font = `15px system-ui, sans-serif`;
     ctx.textAlign = 'center';
     ctx.fillStyle = '#666';
-    ctx.fillText('NO ITEM', itemX + 46 * s, itemY + 46 * s);
+    ctx.fillText('NO ITEM', itemX + 70 * s, itemY + 46 * s);
   }
 
-  // Speed readout above item box
+  // Speed readout in its own pill above the item box (never bare over track)
+  const speedY = itemY - 48 * s;
+  drawPill(ctx, itemX, speedY, 140 * s, 40 * s, '', '', 14 * s, 14 * s);
   ctx.font = `bold 26px system-ui, sans-serif`;
-  ctx.textAlign = 'right';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
   ctx.fillStyle = '#fff';
-  ctx.fillText(`${speed} kn`, (1280 - 18) * s, (720 - 18 - 92 - 12) * s);
+  ctx.fillText(`${speed} kn`, itemX + 70 * s, speedY + 17 * s);
 
-  // Drift charge bar
+  // Drift charge bar along the bottom edge of the speed pill
   if (p.drifting || p.driftCharge > 0) {
-    const barW = 92 * s;
-    const barH = 10 * s;
-    const barX = itemX;
-    const barY = itemY - 14 * s;
+    const barW = 124 * s;
+    const barH = 6 * s;
+    const barX = itemX + 8 * s;
+    const barY = speedY + 31 * s;
     ctx.fillStyle = 'rgba(0,0,0,0.4)';
     ctx.fillRect(barX, barY, barW, barH);
     ctx.fillStyle = '#e8b34b';

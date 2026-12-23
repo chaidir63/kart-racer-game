@@ -70,7 +70,7 @@ export function applyShot(race, name) {
 
       // Respawn item orbs near the apex
       const row = track.itemRows[0];
-      row.sIndex = ((apexIdx + 66) % N + N) % N;
+      row.sIndex = ((apexIdx + 40) % N + N) % N;
       row.orbs.forEach((o, i) => {
         const s = track.samples[row.sIndex];
         const lat = [-54, -18, 18, 54][i % 4];
@@ -83,9 +83,9 @@ export function applyShot(race, name) {
       race.time = 74.2;
       race.message = 'ANCHOR SWING!';
       race.messageT = 1.2;
-      race.camera.viewH = 620;
-      race.camera.x = player.x + player.vx * 0.16;
-      race.camera.y = player.y + player.vy * 0.16;
+      race.camera.viewH = 470;
+      race.camera.x = player.x + player.vx * 0.10;
+      race.camera.y = player.y + player.vy * 0.10;
 
       // Boost & smoke particle bursts
       for (let i = 0; i < 15; i++) {
@@ -124,10 +124,9 @@ export function applyShot(race, name) {
       recalcPositions();
       race.countdownT = 1.4;
       race.time = 0;
-      race.camera.viewH = 700;
-      const gc = track.samples[((N - 34) % N + N) % N];
-      race.camera.x = gc.x + gc.tx * 60;
-      race.camera.y = gc.y + gc.ty * 60;
+      race.camera.viewH = 570;
+      race.camera.x = karts.reduce((a, k) => a + k.x, 0) / karts.length - 55;
+      race.camera.y = karts.reduce((a, k) => a + k.y, 0) / karts.length - 55;
 
       // Set up item orbs at sample 60
       const row0 = track.itemRows[0];
@@ -194,7 +193,7 @@ export function applyShot(race, name) {
       race.time = 96.5;
       race.message = 'SHORTCUT!';
       race.messageT = 1.4;
-      race.camera.viewH = 620;
+      race.camera.viewH = 500;
       race.camera.x = (player.x + scPost.x) / 2 + player.vx * 0.08;
       race.camera.y = (player.y + scPost.y) / 2 + player.vy * 0.08;
       break;
@@ -236,9 +235,9 @@ export function applyShot(race, name) {
       race.time = 151.8;
       race.message = 'FINISH \u2014 POS 1!';
       race.messageT = 1.6;
-      race.camera.viewH = 700;
-      race.camera.x = player.x + player.vx * 0.16;
-      race.camera.y = player.y + player.vy * 0.16;
+      race.camera.viewH = 480;
+      race.camera.x = player.x + player.vx * 0.04;
+      race.camera.y = player.y + player.vy * 0.04;
       break;
     }
   }

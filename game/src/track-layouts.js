@@ -77,8 +77,9 @@ function resampleClosed(points, n) {
       const mid = (lo + hi) >> 1;
       if (totalLen[mid] < target) lo = mid + 1; else hi = mid;
     }
+    if (lo === 0) { samples.push({ x: raw[0].x, y: raw[0].y }); continue; }
     const frac = totalLen[lo] === totalLen[lo-1] ? 0 : (target - totalLen[lo-1]) / (totalLen[lo] - totalLen[lo-1]);
-    const a = raw[lo-1] || raw[0], b = raw[lo];
+    const a = raw[lo-1], b = raw[lo];
     samples.push({ x: a.x + (b.x - a.x) * frac, y: a.y + (b.y - a.y) * frac });
   }
   return samples;

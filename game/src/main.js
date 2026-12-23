@@ -83,7 +83,7 @@ function newRace(seed) {
     message: '',
     messageT: 0,
     shot: null,
-    camera: { x: player.x, y: player.y, viewH: 640, kick: 0 },
+    camera: { x: player.x, y: player.y, viewH: 540, kick: 0 },
     rng,
     paused: false,
     results: []
@@ -264,7 +264,7 @@ function step(dt) {
   const cam = race.camera;
   const lookX = player.vx * 0.35;
   const lookY = player.vy * 0.35;
-  const targetH = player.boostT > 0 ? 700 : 640;
+  const targetH = player.boostT > 0 ? 600 : 540;
   cam.x += (player.x + lookX - cam.x) * (1 - Math.exp(-4 * dt));
   cam.y += (player.y + lookY - cam.y) * (1 - Math.exp(-4 * dt));
   cam.viewH += (targetH - cam.viewH) * (1 - Math.exp(-4 * dt));
